@@ -421,7 +421,6 @@ src/        environment wrapper, features, discretiser, agents, training loop
 scripts/    tuning, ablations, final evaluation, figures and videos
 tests/      pytest suite
 docs/       project page, figures and videos
-report/     this report as LaTeX and PDF
 results/    baseline evaluation, tuning results and the Windows rerun with its checkpoints
 ```
 

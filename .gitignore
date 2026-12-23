@@ -22,6 +22,3 @@ results/*
 !results/baselines/
 !results/tuning/
 !results/windows_rerun/
-
-# Full report with student numbers and emails (kept local only)
-report/submission*
