@@ -1,6 +1,5 @@
 %% CMP4501 course project report, based on the course template.
 %% Build: tectonic main.tex   (or pdflatex + bibtex, or upload this folder to Overleaf)
-%% Before submitting: replace every \fillin{...}, they are printed in red.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[margin=2.5cm]{geometry}
@@ -16,7 +15,7 @@
 \usepackage{algpseudocode}
 \usepackage{caption}
 \usepackage[round]{natbib}
-\setlength{\bibsep}{3pt}
+\setlength{\bibsep}{1pt}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 %% Public version: emails are left out on purpose.
@@ -43,7 +42,6 @@
 }
 \date{December 22, 2026}
 
-\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
 \newcommand{\pflap}{p_{\mathrm{flap}}}
 \newcommand{\repourl}{https://github.com/emirhannkilic/flappy-bird-rl}
 \newcommand{\websiteurl}{https://emirhannkilic.github.io/flappy-bird-rl/}
@@ -420,7 +418,7 @@ We compared tabular Q-learning and DQN on Flappy Bird with the same three featur
 
 \section*{Use of AI Tools}
 
-\begin{tabular}{p{0.32\linewidth}p{0.6\linewidth}}
+\begin{tabular}{p{0.31\linewidth}p{0.635\linewidth}}
   \toprule
   \textbf{AI tool(s) used} & Claude (Anthropic), Gemini (Google) \\
   \midrule
@@ -432,30 +430,29 @@ We compared tabular Q-learning and DQN on Flappy Bird with the same three featur
   \midrule
   \textbf{Date} & 22.12.2026 \\
   \midrule
-  \textbf{Signatures} & Emirhan K{\i}l{\i}\c{c}: \fillin{signature} \\[0.8em]
-  & Yakup Nail Ceylan: \fillin{signature} \\[0.8em]
-  & G\"okhan Yavuz: \fillin{signature} \\
+  \textbf{Signatures} & Emirhan K{\i}l{\i}\c{c}: \\[0.9cm]
+  & Yakup Nail Ceylan: \\[0.9cm]
+  & G\"okhan Yavuz: \\[0.5cm]
   \bottomrule
 \end{tabular}
 
 \section*{Code}
 
 The source code, the figures and the videos are in the \href{\repourl}{GitHub repository}. The versions in \texttt{requirements.txt} are pinned. Recording videos also needs \texttt{ffmpeg}. The README lists every command, including the ablations and the figures.
-{\small
+
+{\footnotesize
 \begin{verbatim}
   git clone https://github.com/emirhannkilic/flappy-bird-rl
   cd flappy-bird-rl
   python -m venv .venv
   source .venv/bin/activate        # Windows: .venv\Scripts\activate
   pip install -r requirements.txt
-
   # train one seed (use seeds 0 to 4, and --agent qlearning for the table)
   python -m src.train --agent dqn --seed 0 --steps 3000000 \
     --eval-every 250000 --eval-episodes 50 \
     --checkpoint-steps 500000 1000000 2000000 3000000 \
     --checkpoint-dir results/main/dqn/checkpoints \
     --out results/main/dqn/dqn_seed0.json
-
   # final evaluation of all checkpoints and baselines
   python -m scripts.final_eval --root results/main
 \end{verbatim}
