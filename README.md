@@ -271,23 +271,23 @@ With 13 comparisons the Bonferroni threshold is about 0.004, and no ablation pas
 
 ## 7. Videos
 
-All clips show the greedy policy and run for 16 to 18 seconds. The middle and final DQN clips show the same training run and the same evaluation episode (0), so the pipe sequence is identical and only the amount of training differs. The middle clip shows the end of that episode and the final clip shows its start. The files are in [docs/videos](docs/videos), where the middle and final ones run for 30 seconds.
+All clips show the greedy policy and run for 16 to 18 seconds. The middle and final DQN clips show the same training run and the same evaluation episode (0), so the pipe sequence is identical and only the amount of training differs. The middle clip shows the end of that episode and the final clip shows its start. The files are in [docs/videos/readme](docs/videos/readme), and 30-second versions of the middle and final clips play on the [project page](https://emirhannkilic.github.io/flappy-bird-rl/#videos).
 
-**Early: DQN, seed 2, 10k steps** ([file](docs/videos/dqn_seed2_step10000_ep0-7_early.mp4)). Evaluation episodes 0 to 7 in a row. The bird crashes at the first or second pipe every time. The mean over 100 episodes is 0.6 pipes. This clip comes from a separate run, see the note below.
+**Early: DQN, seed 2, 10k steps**. Evaluation episodes 0 to 7 in a row. The bird crashes at the first or second pipe every time. The mean over 100 episodes is 0.6 pipes. This clip comes from a separate run, see the note below.
 
-<!-- DRAG AND DROP VIDEO 1 HERE: 1_early_dqn_10k.mp4 -->
+<!-- DRAG & DROP VIDEO 1 HERE: docs/videos/readme/1_early_dqn_10k.mp4 -->
 
-**Middle: DQN, seed 2, 1M steps** ([30 s version](docs/videos/dqn_seed2_step1000000_ep0_death.mp4)). The last 18 seconds before the bird hits an upper pipe, after 86 pipes.
+**Middle: DQN, seed 2, 1M steps**. The last 18 seconds before the bird hits an upper pipe, after 86 pipes.
 
-<!-- DRAG AND DROP VIDEO 2 HERE: 2_middle_dqn_1M.mp4 -->
+<!-- DRAG & DROP VIDEO 2 HERE: docs/videos/readme/2_middle_dqn_1M.mp4 -->
 
-**Final: DQN, seed 2, 3M steps** ([30 s version](docs/videos/dqn_seed2_step3000000_ep0_success.mp4)). The first 18 seconds of an episode that reaches the 500-pipe limit. This seed does so in 91 of 100 episodes.
+**Final: DQN, seed 2, 3M steps**. The first 18 seconds of an episode that reaches the 500-pipe limit. This seed does so in 91 of 100 episodes.
 
-<!-- DRAG AND DROP VIDEO 3 HERE: 3_final_dqn_3M.mp4 -->
+<!-- DRAG & DROP VIDEO 3 HERE: docs/videos/readme/3_final_dqn_3M.mp4 -->
 
-**Final: Q-learning, seed 4, 3M steps** ([30 s version](docs/videos/qlearning_seed4_step3000000_ep24_success.mp4)). The first 18 seconds of a selected success. This is the best Q-learning seed, and it reaches the limit in 10 of 100 episodes.
+**Final: Q-learning, seed 4, 3M steps**. The first 18 seconds of a selected success. This is the best Q-learning seed, and it reaches the limit in 10 of 100 episodes.
 
-<!-- DRAG AND DROP VIDEO 4 HERE: 4_final_qlearning_3M.mp4 -->
+<!-- DRAG & DROP VIDEO 4 HERE: docs/videos/readme/4_final_qlearning_3M.mp4 -->
 
 **Note on the early clip.** The main experiment saved no checkpoint before 500k steps, so we trained DQN seed 2 again with the same settings on another computer (Windows, CPU) to record it. That run is not part of the results above. Its checkpoints and log are in [results/windows_rerun](results/windows_rerun).
 
