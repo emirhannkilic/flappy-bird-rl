@@ -47,7 +47,7 @@ def run_job(job):
     else:
         policy = HeuristicPolicy() if name == "heuristic" else RandomPolicy(BASELINES[name], seed=seed)
     stats = evaluate(policy, EPISODES, SCORE_LIMIT, seed + EVAL_SEED_OFFSET)
-    return {"method": name, "seed": seed, "step": step, **{k: stats[k] for k in ("mean_score", "std_score", "capped_rate", "mean_length")}}
+    return {"method": name, "seed": seed, "step": step, **{k: stats[k] for k in ("mean_score", "std_score", "capped_rate", "mean_length", "mean_return")}}
 
 
 def summarise(results):
@@ -58,10 +58,12 @@ def summarise(results):
     for (method, step), rs in sorted(rows.items(), key=lambda kv: (kv[0][0], kv[0][1] or 0)):
         score = np.array([r["mean_score"] for r in rs])
         capped = np.array([r["capped_rate"] for r in rs])
+        returns = np.array([r["mean_return"] for r in rs])
         out.append({
             "method": method, "step": step, "n_seeds": len(rs),
             "score_mean": float(score.mean()), "score_std": float(score.std(ddof=1)) if len(rs) > 1 else 0.0,
             "capped_mean": float(capped.mean()), "capped_std": float(capped.std(ddof=1)) if len(rs) > 1 else 0.0,
+            "return_mean": float(returns.mean()), "return_std": float(returns.std(ddof=1)) if len(rs) > 1 else 0.0,
         })
     return out
 
@@ -71,7 +73,7 @@ def main():
     ap.add_argument("--root", type=Path, default=Path("results/main"))
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--steps", type=int, nargs="+", default=list(CHECKPOINT_STEPS))
-    ap.add_argument("--methods", nargs="+", default=["qlearning", "dqn"])
+    ap.add_argument("--methods", nargs="*", default=["qlearning", "dqn"], help="pass no value to evaluate the baselines only")
     ap.add_argument("--bins", choices=sorted(BIN_PRESETS), default="core", help="Q-learning bin preset of the checkpoints")
     ap.add_argument("--use-y", action="store_true", help="DQN checkpoints take y as a 4th input")
     ap.add_argument("--no-baselines", action="store_true", help="skip baseline policies (ablation roots)")
@@ -84,11 +86,13 @@ def main():
     with Pool(8) as pool:
         results = pool.map(run_job, jobs, chunksize=1)
     summary = summarise(results)
+    args.root.mkdir(parents=True, exist_ok=True)
     (args.root / "final_eval.json").write_text(json.dumps({"per_seed": results, "summary": summary}, indent=1))
     for row in summary:
         step = f"{row['step']:>9}" if row["step"] else "        -"
         print(f"{row['method']:15s} {step}  score {row['score_mean']:6.1f} +- {row['score_std']:5.1f}  "
-              f"capped {row['capped_mean']:.2f} +- {row['capped_std']:.2f}  (n={row['n_seeds']})")
+              f"capped {row['capped_mean']:.2f} +- {row['capped_std']:.2f}  "
+              f"return {row['return_mean']:7.1f} +- {row['return_std']:6.1f}  (n={row['n_seeds']})")
 
 
 if __name__ == "__main__":

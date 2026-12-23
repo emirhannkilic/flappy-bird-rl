@@ -102,7 +102,7 @@
         <ul>
           <li>A finer Q-table scored lower: 3600 states gave 9.3 ± 4.0 against 84.7 ± 61.1 for the reference (Welch p = 0.05, uncorrected). The likely cause is a sparse table that rarely revisits states, though we did not measure visit counts. The coarser table and the two tables with height added also scored lower but cannot be told apart from the reference (p between 0.17 and 0.23).</li>
           <li>Adding the bird's absolute height as a fourth DQN input did not help: all five seeds ended between 14 and 38 at 3M, against 253.5 ± 192.3 for the reference (p = 0.06). We expected the network to use the extra information without the sparsity problem the table has.</li>
-          <li>Removing the +0.1 survival reward did not stop learning in either method (Q-learning 134.4 ± 119.4, DQN 246.5 ± 176.8). A 50% flap rate in exploration gave the lowest DQN mean (50.3 ± 42.8), but with this spread it is not distinguishable from the reference (p = 0.08).</li>
+          <li>Removing the +0.1 survival reward did not stop learning in either method (Q-learning 134.4 ± 119.4, DQN 246.5 ± 176.8). A 50% flap rate in exploration gave the second-lowest DQN mean (50.3 ± 42.8), but with this spread it is not distinguishable from the reference (p = 0.08).</li>
         </ul>
         <p class="note">With 13 comparisons and five seeds, no ablation survives a multiple-comparison correction (the Bonferroni threshold is about 0.004). We describe these as observations, not established effects.</p>
       </div>
@@ -164,7 +164,7 @@
   --checkpoint-dir results/main/dqn/checkpoints \
   --out results/main/dqn/dqn_seed0.json
 python -m scripts.final_eval --root results/main</code></pre>
-        <p>Raw logs and checkpoints are not in the repository. The <a href="https://github.com/emirhannkilic/flappy-bird-rl">README</a> lists every command, including the ablations, the report scripts and the video script.</p>
+        <p>The raw logs and checkpoints of the main experiment are not in the repository. The <a href="https://github.com/emirhannkilic/flappy-bird-rl">README</a> lists every command, including the ablations, the report scripts and the video script.</p>
       </div>
     </section>
   </main>

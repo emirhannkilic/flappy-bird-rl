@@ -34,18 +34,20 @@ def evaluate(policy, episodes: int, score_limit: int | None, seed: int) -> dict:
     so the result is a deterministic function of the policy."""
     env = make_env(score_limit)
     obs, _ = env.reset(seed=seed)
-    scores, lengths, capped = [], [], 0
+    scores, lengths, returns, capped = [], [], [], 0
     for episode in range(episodes):
         if episode > 0:
             obs, _ = env.reset()
-        length = 0
+        length, ep_return = 0, 0.0
         while True:
-            obs, _, terminated, truncated, info = env.step(policy(extract_features(obs)))
+            obs, reward, terminated, truncated, info = env.step(policy(extract_features(obs)))
             length += 1
+            ep_return += reward
             if terminated or truncated:
                 break
         scores.append(info["score"])
         lengths.append(length)
+        returns.append(ep_return)
         capped += int(truncated)
     env.close()
     return {
@@ -53,6 +55,7 @@ def evaluate(policy, episodes: int, score_limit: int | None, seed: int) -> dict:
         "std_score": float(np.std(scores)),
         "capped_rate": capped / episodes,
         "mean_length": float(np.mean(lengths)),
+        "mean_return": float(np.mean(returns)),
         "scores": scores,
     }
 

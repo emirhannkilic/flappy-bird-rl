@@ -1,0 +1,111 @@
+{
+ "per_seed": [
+  {
+   "method": "dqn",
+   "seed": 2,
+   "step": 10000,
+   "mean_score": 0.59,
+   "std_score": 0.4918333050943175,
+   "capped_rate": 0.0,
+   "mean_length": 61.3,
+   "mean_return": 5.443999999999994
+  },
+  {
+   "method": "dqn",
+   "seed": 2,
+   "step": 50000,
+   "mean_score": 21.38,
+   "std_score": 16.833169636167753,
+   "capped_rate": 0.0,
+   "mean_length": 852.66,
+   "mean_return": 103.40799999999862
+  },
+  {
+   "method": "dqn",
+   "seed": 2,
+   "step": 100000,
+   "mean_score": 303.82,
+   "std_score": 170.6092834519857,
+   "capped_rate": 0.31,
+   "mean_length": 11483.83,
+   "mean_return": 1421.0619999996838
+  },
+  {
+   "method": "dqn",
+   "seed": 2,
+   "step": 500000,
+   "mean_score": 74.91,
+   "std_score": 174.93284968810178,
+   "capped_rate": 0.14,
+   "mean_length": 2867.75,
+   "mean_return": 353.2479999998876
+  },
+  {
+   "method": "dqn",
+   "seed": 2,
+   "step": 1000000,
+   "mean_score": 99.34,
+   "std_score": 88.33778579973578,
+   "capped_rate": 0.0,
+   "mean_length": 3789.49,
+   "mean_return": 467.25500000001455
+  }
+ ],
+ "summary": [
+  {
+   "method": "dqn",
+   "step": 10000,
+   "n_seeds": 1,
+   "score_mean": 0.59,
+   "score_std": 0.0,
+   "capped_mean": 0.0,
+   "capped_std": 0.0,
+   "return_mean": 5.443999999999994,
+   "return_std": 0.0
+  },
+  {
+   "method": "dqn",
+   "step": 50000,
+   "n_seeds": 1,
+   "score_mean": 21.38,
+   "score_std": 0.0,
+   "capped_mean": 0.0,
+   "capped_std": 0.0,
+   "return_mean": 103.40799999999862,
+   "return_std": 0.0
+  },
+  {
+   "method": "dqn",
+   "step": 100000,
+   "n_seeds": 1,
+   "score_mean": 303.82,
+   "score_std": 0.0,
+   "capped_mean": 0.31,
+   "capped_std": 0.0,
+   "return_mean": 1421.0619999996838,
+   "return_std": 0.0
+  },
+  {
+   "method": "dqn",
+   "step": 500000,
+   "n_seeds": 1,
+   "score_mean": 74.91,
+   "score_std": 0.0,
+   "capped_mean": 0.14,
+   "capped_std": 0.0,
+   "return_mean": 353.2479999998876,
+   "return_std": 0.0
+  },
+  {
+   "method": "dqn",
+   "step": 1000000,
+   "n_seeds": 1,
+   "score_mean": 99.34,
+   "score_std": 0.0,
+   "capped_mean": 0.0,
+   "capped_std": 0.0,
+   "return_mean": 467.25500000001455,
+   "return_std": 0.0
+  }
+ ]
+}
