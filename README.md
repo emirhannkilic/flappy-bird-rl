@@ -277,7 +277,11 @@ All clips show the greedy policy and run for 16 to 18 seconds. The middle and fi
 
 <!-- DRAG & DROP VIDEO 1 HERE: docs/videos/readme/1_early_dqn_10k.mp4 -->
 
-https://github.com/user-attachments/assets/4d18ae99-f9f3-4464-a7c9-cd9a60e0ff05
+
+
+https://github.com/user-attachments/assets/33b7ca39-6c5a-4255-aa6b-08baec9b0944
+
+
 
 
 
@@ -285,7 +289,11 @@ https://github.com/user-attachments/assets/4d18ae99-f9f3-4464-a7c9-cd9a60e0ff05
 
 <!-- DRAG & DROP VIDEO 2 HERE: docs/videos/readme/2_middle_dqn_1M.mp4 -->
 
-https://github.com/user-attachments/assets/7c4074df-4fc0-4efe-a198-26a4243811ff
+
+
+https://github.com/user-attachments/assets/fa080e3d-e7f3-4008-9ac3-8cf4b32e5a0c
+
+
 
 
 
@@ -293,7 +301,11 @@ https://github.com/user-attachments/assets/7c4074df-4fc0-4efe-a198-26a4243811ff
 
 <!-- DRAG & DROP VIDEO 3 HERE: docs/videos/readme/3_final_dqn_3M.mp4 -->
 
-https://github.com/user-attachments/assets/f0f87d46-e5e7-4a84-aa23-4ad9560985f7
+
+
+
+https://github.com/user-attachments/assets/3d67200a-5362-4a87-bece-59d1ad7ff713
+
 
 
 
@@ -301,7 +313,11 @@ https://github.com/user-attachments/assets/f0f87d46-e5e7-4a84-aa23-4ad9560985f7
 
 <!-- DRAG & DROP VIDEO 4 HERE: docs/videos/readme/4_final_qlearning_3M.mp4 -->
 
-https://github.com/user-attachments/assets/e5834798-810b-4edc-9265-8fe1d5305c9b
+
+https://github.com/user-attachments/assets/297a2841-0ee9-4351-b3b5-215f1791e875
+
+
+
 
 
 
