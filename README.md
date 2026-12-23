@@ -277,17 +277,33 @@ All clips show the greedy policy and run for 16 to 18 seconds. The middle and fi
 
 <!-- DRAG & DROP VIDEO 1 HERE: docs/videos/readme/1_early_dqn_10k.mp4 -->
 
+https://github.com/user-attachments/assets/4d18ae99-f9f3-4464-a7c9-cd9a60e0ff05
+
+
+
 **Middle: DQN, seed 2, 1M steps**. The last 18 seconds before the bird hits an upper pipe, after 86 pipes.
 
 <!-- DRAG & DROP VIDEO 2 HERE: docs/videos/readme/2_middle_dqn_1M.mp4 -->
+
+https://github.com/user-attachments/assets/7c4074df-4fc0-4efe-a198-26a4243811ff
+
+
 
 **Final: DQN, seed 2, 3M steps**. The first 18 seconds of an episode that reaches the 500-pipe limit. This seed does so in 91 of 100 episodes.
 
 <!-- DRAG & DROP VIDEO 3 HERE: docs/videos/readme/3_final_dqn_3M.mp4 -->
 
+https://github.com/user-attachments/assets/f0f87d46-e5e7-4a84-aa23-4ad9560985f7
+
+
+
 **Final: Q-learning, seed 4, 3M steps**. The first 18 seconds of a selected success. This is the best Q-learning seed, and it reaches the limit in 10 of 100 episodes.
 
 <!-- DRAG & DROP VIDEO 4 HERE: docs/videos/readme/4_final_qlearning_3M.mp4 -->
+
+https://github.com/user-attachments/assets/e5834798-810b-4edc-9265-8fe1d5305c9b
+
+
 
 **Note on the early clip.** The main experiment saved no checkpoint before 500k steps, so we trained DQN seed 2 again with the same settings on another computer (Windows, CPU) to record it. That run is not part of the results above. Its checkpoints and log are in [results/windows_rerun](results/windows_rerun).
 
